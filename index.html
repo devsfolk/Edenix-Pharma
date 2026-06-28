@@ -1,0 +1,1082 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Edenix Pharma - Pioneering next-generation therapeutics and biologics for global health innovation">
+    <title>Edenix Pharma | Advanced Therapeutics & Global Health Innovation</title>
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3ClinearGradient id='grad' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' style='stop-color:%2310b981;stop-opacity:1' /%3E%3Cstop offset='100%25' style='stop-color:%2306b6d4;stop-opacity:1' /%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M30 20 L50 10 L70 20 L70 40 L50 50 L30 40 Z' fill='url(%23grad)' /%3E%3Cpath d='M45 60 Q50 70 55 60 Q60 50 55 45 Q50 40 45 45 Q40 50 45 60' fill='url(%23grad)' /%3E%3Cpath d='M35 70 L50 80 L65 70 L60 85 L50 90 L40 85 Z' fill='url(%23grad)' /%3E%3C/svg%3E">
+    
+    <style>
+        /* Custom animations and glassmorphism */
+        .glass {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+        }
+        
+        .gradient-mesh {
+            background: linear-gradient(135deg, #f0fdfa 0%, #ecfeff 25%, #f0f9ff 50%, #f0fdf4 75%, #fefce8 100%);
+            background-size: 400% 400%;
+            animation: gradientShift 15s ease infinite;
+        }
+        
+        @keyframes gradientShift {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+        
+        .card-hover {
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+        
+        .progress-bar {
+            transition: width 1.5s ease-out;
+        }
+        
+        .mobile-menu {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease-out;
+        }
+        
+        .mobile-menu.open {
+            max-height: 500px;
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .fade-in-up {
+            animation: fadeInUp 0.8s ease-out forwards;
+        }
+        
+        .image-overlay {
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .image-overlay img {
+            transition: transform 0.6s ease;
+        }
+        
+        .image-overlay:hover img {
+            transform: scale(1.05);
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-900 font-sans antialiased">
+    
+    <!-- Navigation Header -->
+    <header id="header" class="fixed w-full top-0 z-50 glass border-b border-gray-200 transition-all duration-300">
+        <nav class="container mx-auto px-4 lg:px-8 py-4">
+            <div class="flex items-center justify-between">
+                <!-- Logo -->
+                <div class="flex items-center space-x-3">
+                    <svg class="w-10 h-10" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <linearGradient id="logoGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" style="stop-color:#10b981;stop-opacity:1" />
+                                <stop offset="100%" style="stop-color:#06b6d4;stop-opacity:1" />
+                            </linearGradient>
+                        </defs>
+                        <path d="M30 20 L50 10 L70 20 L70 40 L50 50 L30 40 Z" fill="url(#logoGrad)" opacity="0.9"/>
+                        <path d="M35 45 Q50 55 65 45" stroke="url(#logoGrad)" stroke-width="3" fill="none"/>
+                        <path d="M35 55 Q50 45 65 55" stroke="url(#logoGrad)" stroke-width="3" fill="none"/>
+                        <path d="M45 65 Q50 75 55 65 Q60 55 55 50 Q50 45 45 50 Q40 55 45 65" fill="url(#logoGrad)" opacity="0.8"/>
+                        <path d="M35 75 L50 85 L65 75 L60 88 L50 93 L40 88 Z" fill="url(#logoGrad)" opacity="0.7"/>
+                    </svg>
+                    <span class="text-2xl font-bold bg-gradient-to-r from-emerald-600 to-cyan-600 bg-clip-text text-transparent">
+                        Edenix Pharma
+                    </span>
+                </div>
+                
+                <!-- Desktop Navigation -->
+                <div class="hidden lg:flex items-center space-x-8">
+                    <a href="#about" class="text-gray-700 hover:text-emerald-600 transition-colors duration-200 font-medium">About</a>
+                    <a href="#research" class="text-gray-700 hover:text-emerald-600 transition-colors duration-200 font-medium">Research</a>
+                    <a href="#pipeline" class="text-gray-700 hover:text-emerald-600 transition-colors duration-200 font-medium">Pipeline</a>
+                    <a href="#therapeutics" class="text-gray-700 hover:text-emerald-600 transition-colors duration-200 font-medium">Therapeutics</a>
+                    <a href="#impact" class="text-gray-700 hover:text-emerald-600 transition-colors duration-200 font-medium">Impact</a>
+                    <button class="px-6 py-2.5 bg-gradient-to-r from-emerald-600 to-cyan-600 text-white rounded-lg font-semibold hover:shadow-lg hover:shadow-emerald-500/30 transition-all duration-300 hover:scale-105">
+                        Partner With Us
+                    </button>
+                </div>
+                
+                <!-- Mobile Menu Button -->
+                <button id="mobile-menu-btn" class="lg:hidden text-gray-700 hover:text-emerald-600 transition-colors">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                    </svg>
+                </button>
+            </div>
+            
+            <!-- Mobile Menu -->
+            <div id="mobile-menu" class="mobile-menu lg:hidden">
+                <div class="pt-4 pb-3 space-y-3">
+                    <a href="#about" class="block text-gray-700 hover:text-emerald-600 transition-colors py-2 font-medium">About</a>
+                    <a href="#research" class="block text-gray-700 hover:text-emerald-600 transition-colors py-2 font-medium">Research</a>
+                    <a href="#pipeline" class="block text-gray-700 hover:text-emerald-600 transition-colors py-2 font-medium">Pipeline</a>
+                    <a href="#therapeutics" class="block text-gray-700 hover:text-emerald-600 transition-colors py-2 font-medium">Therapeutics</a>
+                    <a href="#impact" class="block text-gray-700 hover:text-emerald-600 transition-colors py-2 font-medium">Impact</a>
+                    <button class="w-full mt-2 px-6 py-2.5 bg-gradient-to-r from-emerald-600 to-cyan-600 text-white rounded-lg font-semibold">
+                        Partner With Us
+                    </button>
+                </div>
+            </div>
+        </nav>
+    </header>
+    
+    <!-- Hero Section -->
+    <section id="hero" class="relative min-h-screen flex items-center justify-center overflow-hidden pt-20">
+        <!-- Animated Background -->
+        <div class="absolute inset-0 gradient-mesh"></div>
+        
+        <!-- Hero Image Overlay -->
+        <div class="absolute inset-0 opacity-20">
+            <img src="Edenix-Pharma-IMG-01.jfif" 
+                 alt="Edenix Pharma - Pharmaceutical research and innovation" 
+                 class="w-full h-full object-cover">
+        </div>
+        
+        <!-- Content -->
+        <div class="relative z-10 container mx-auto px-4 lg:px-8 text-center">
+            <div class="max-w-6xl mx-auto fade-in-up">
+                <div class="inline-block px-4 py-2 bg-emerald-50 border border-emerald-200 rounded-full text-emerald-700 font-semibold text-sm mb-6">
+                    🏆 Leading Global Pharmaceutical Innovation Since 2005
+                </div>
+                <h1 class="text-5xl md:text-7xl lg:text-8xl font-bold mb-6 leading-tight text-gray-900">
+                    <span class="bg-gradient-to-r from-emerald-600 via-cyan-600 to-emerald-600 bg-clip-text text-transparent">
+                        Pioneering
+                    </span>
+                    <br>
+                    <span class="text-gray-900">Next-Generation Therapeutics</span>
+                </h1>
+                <p class="text-xl md:text-2xl text-gray-700 mb-10 leading-relaxed max-w-4xl mx-auto">
+                    Transforming global health through cutting-edge biologics, advanced drug discovery, and patient-centric innovation. 
+                    Our commitment to excellence has improved over 12 million lives across 50+ countries worldwide.
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4 justify-center items-center mb-12">
+                    <button class="px-8 py-4 bg-gradient-to-r from-emerald-600 to-cyan-600 text-white rounded-lg font-semibold text-lg hover:shadow-xl hover:shadow-emerald-500/30 transition-all duration-300 hover:scale-105">
+                        Explore Our Pipeline
+                    </button>
+                    <button class="px-8 py-4 bg-white border-2 border-emerald-600 text-emerald-700 rounded-lg font-semibold text-lg hover:bg-emerald-50 transition-all duration-300 hover:scale-105">
+                        View Research
+                    </button>
+                </div>
+                
+                <!-- Trust Badges -->
+                <div class="flex flex-wrap justify-center gap-8 items-center pt-8">
+                    <div class="text-center">
+                        <p class="text-sm text-gray-500 mb-1">FDA Approved</p>
+                        <p class="text-2xl font-bold text-emerald-600">14 Drugs</p>
+                    </div>
+                    <div class="h-8 w-px bg-gray-300"></div>
+                    <div class="text-center">
+                        <p class="text-sm text-gray-500 mb-1">Clinical Trials</p>
+                        <p class="text-2xl font-bold text-cyan-600">28+ Active</p>
+                    </div>
+                    <div class="h-8 w-px bg-gray-300"></div>
+                    <div class="text-center">
+                        <p class="text-sm text-gray-500 mb-1">Research Patents</p>
+                        <p class="text-2xl font-bold text-emerald-600">180+</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Scroll Indicator -->
+        <div class="absolute bottom-8 left-1/2 transform -translate-x-1/2 animate-bounce">
+            <svg class="w-6 h-6 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path>
+            </svg>
+        </div>
+    </section>
+    
+    <!-- About Section -->
+    <section id="about" class="py-24 bg-white relative">
+        <div class="container mx-auto px-4 lg:px-8">
+            <div class="grid lg:grid-cols-2 gap-12 items-center">
+                <div class="image-overlay rounded-2xl overflow-hidden shadow-2xl">
+                    <img src="https://images.unsplash.com/photo-1579154204601-01588f351e67?w=800&h=600&fit=crop" 
+                         alt="Edenix Pharma Laboratory" 
+                         class="w-full h-full object-cover">
+                </div>
+                <div>
+                    <div class="inline-block px-4 py-2 bg-cyan-50 border border-cyan-200 rounded-full text-cyan-700 font-semibold text-sm mb-4">
+                        About Edenix Pharma
+                    </div>
+                    <h2 class="text-4xl md:text-5xl font-bold mb-6 text-gray-900">
+                        Committed to Advancing <span class="bg-gradient-to-r from-emerald-600 to-cyan-600 bg-clip-text text-transparent">Human Health</span>
+                    </h2>
+                    <p class="text-lg text-gray-700 mb-6 leading-relaxed">
+                        Since our founding in 2005, Edenix Pharma has been at the forefront of pharmaceutical innovation. We combine cutting-edge science with compassionate care to develop transformative therapies for the world's most challenging diseases.
+                    </p>
+                    <p class="text-lg text-gray-700 mb-8 leading-relaxed">
+                        Our integrated approach spans from basic research through clinical development and commercialization, ensuring that groundbreaking discoveries reach the patients who need them most. With state-of-the-art R&D facilities across four continents and a team of over 3,000 dedicated scientists and professionals, we're reshaping the future of medicine.
+                    </p>
+                    
+                    <div class="grid grid-cols-2 gap-6">
+                        <div class="bg-emerald-50 p-6 rounded-xl border border-emerald-100">
+                            <div class="flex items-center mb-3">
+                                <svg class="w-8 h-8 text-emerald-600 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                </svg>
+                                <h4 class="font-bold text-gray-900">ISO Certified</h4>
+                            </div>
+                            <p class="text-sm text-gray-600">Quality management systems meeting international standards</p>
+                        </div>
+                        
+                        <div class="bg-cyan-50 p-6 rounded-xl border border-cyan-100">
+                            <div class="flex items-center mb-3">
+                                <svg class="w-8 h-8 text-cyan-600 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9"></path>
+                                </svg>
+                                <h4 class="font-bold text-gray-900">Global Network</h4>
+                            </div>
+                            <p class="text-sm text-gray-600">Strategic partnerships with leading research institutions</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Mission & Core Pillars Section -->
+    <section id="therapeutics" class="py-24 bg-gradient-to-br from-emerald-50 via-cyan-50 to-blue-50 relative">
+        <div class="container mx-auto px-4 lg:px-8">
+            <div class="text-center mb-16">
+                <div class="inline-block px-4 py-2 bg-white border border-emerald-200 rounded-full text-emerald-700 font-semibold text-sm mb-4">
+                    Our Therapeutic Focus
+                </div>
+                <h2 class="text-4xl md:text-5xl font-bold mb-4 text-gray-900">
+                    <span class="bg-gradient-to-r from-emerald-600 to-cyan-600 bg-clip-text text-transparent">
+                        Three Core Pillars
+                    </span> of Innovation
+                </h2>
+                <p class="text-xl text-gray-700 max-w-3xl mx-auto leading-relaxed">
+                    Our multidisciplinary approach integrates advanced therapeutics, biologics innovation, and patient-centric R&D to deliver breakthrough medicines that make a real difference in patients' lives.
+                </p>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-8 mb-16">
+                <!-- Card 1: Advanced Therapeutics -->
+                <div class="card-hover bg-white rounded-2xl p-8 border border-gray-200 shadow-lg">
+                    <div class="w-16 h-16 bg-gradient-to-br from-emerald-500 to-emerald-600 rounded-xl flex items-center justify-center mb-6 shadow-lg shadow-emerald-500/30">
+                        <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4 text-gray-900">Advanced Therapeutics</h3>
+                    <p class="text-gray-600 leading-relaxed mb-6">
+                        Pioneering breakthrough small molecule drugs and precision therapies that target complex diseases with unmet medical needs. Our computational drug design platform accelerates discovery timelines by 40%.
+                    </p>
+                    <ul class="space-y-3 text-gray-700">
+                        <li class="flex items-start">
+                            <svg class="w-5 h-5 text-emerald-600 mr-3 mt-0.5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path>
+                            </svg>
+                            <span>Targeted Drug Delivery Systems</span>
+                        </li>
+                        <li class="flex items-start">
+                            <svg class="w-5 h-5 text-emerald-600 mr-3 mt-0.5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path>
+                            </svg>
+                            <span>AI-Driven Drug Discovery</span>
+                        </li>
+                        <li class="flex items-start">
+                            <svg class="w-5 h-5 text-emerald-600 mr-3 mt-0.5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path>
+                            </svg>
+                            <span>Precision Medicine Platforms</span>
+                        </li>
+                        <li class="flex items-start">
+                            <svg class="w-5 h-5 text-emerald-600 mr-3 mt-0.5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path>
+                            </svg>
+                            <span>Nanomedicine Applications</span>
+                        </li>
+                    </ul>
+                </div>
+                
+                <!-- Card 2: Biologics -->
+                <div class="card-hover bg-white rounded-2xl p-8 border border-gray-200 shadow-lg">
+                    <div class="w-16 h-16 bg-gradient-to-br from-cyan-500 to-cyan-600 rounded-xl flex items-center justify-center mb-6 shadow-lg shadow-cyan-500/30">
+                        <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4 text-gray-900">Biologics Innovation</h3>
+                    <p class="text-gray-600 leading-relaxed mb-6">
+                        Engineering next-generation monoclonal antibodies, cell therapies, and gene editing platforms that deliver transformative patient outcomes. Our biologics portfolio represents the future of personalized medicine.
+                    </p>
+                    <ul class="space-y-3 text-gray-700">
+                        <li class="flex items-start">
+                            <svg class="w-5 h-5 text-cyan-600 mr-3 mt-0.5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path>
+                            </svg>
+                            <span>Monoclonal Antibody Development</span>
+                        </li>
+                        <li class="flex items-start">
+                            <svg class="w-5 h-5 text-cyan-600 mr-3 mt-0.5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path>
+                            </svg>
+                            <span>CRISPR Gene Therapy Platforms</span>
+                        </li>
+                        <li class="flex items-start">
+                            <svg class="w-5 h-5 text-cyan-600 mr-3 mt-0.5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path>
+                            </svg>
+                            <span>CAR-T Cell Immunotherapy</span>
+                        </li>
+                        <li class="flex items-start">
+                            <svg class="w-5 h-5 text-cyan-600 mr-3 mt-0.5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path>
+                            </svg>
+                            <span>Biosimilar Development</span>
+                        </li>
+                    </ul>
+                </div>
+                
+                <!-- Card 3: Patient-Centric R&D -->
+                <div class="card-hover bg-white rounded-2xl p-8 border border-gray-200 shadow-lg">
+                    <div class="w-16 h-16 bg-gradient-to-br from-emerald-500 via-cyan-500 to-blue-500 rounded-xl flex items-center justify-center mb-6 shadow-lg shadow-emerald-500/30">
+                        <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4 text-gray-900">Patient-Centric R&D</h3>
+                    <p class="text-gray-600 leading-relaxed mb-6">
+                        Integrating real-world evidence and patient insights at every development stage to maximize clinical impact, safety, and global accessibility. We believe patients should be partners in research.
+                    </p>
+                    <ul class="space-y-3 text-gray-700">
+                        <li class="flex items-start">
+                            <svg class="w-5 h-5 text-emerald-600 mr-3 mt-0.5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path>
+                            </svg>
+                            <span>Real-World Evidence Integration</span>
+                        </li>
+                        <li class="flex items-start">
+                            <svg class="w-5 h-5 text-emerald-600 mr-3 mt-0.5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path>
+                            </svg>
+                            <span>Global Accessibility Programs</span>
+                        </li>
+                        <li class="flex items-start">
+                            <svg class="w-5 h-5 text-emerald-600 mr-3 mt-0.5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path>
+                            </svg>
+                            <span>Patient Advisory Boards</span>
+                        </li>
+                        <li class="flex items-start">
+                            <svg class="w-5 h-5 text-emerald-600 mr-3 mt-0.5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path>
+                            </svg>
+                            <span>Health Outcomes Research</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Research & Innovation Section -->
+    <section id="research" class="py-24 bg-white relative">
+        <div class="container mx-auto px-4 lg:px-8">
+            <div class="text-center mb-16">
+                <div class="inline-block px-4 py-2 bg-emerald-50 border border-emerald-200 rounded-full text-emerald-700 font-semibold text-sm mb-4">
+                    Research & Development
+                </div>
+                <h2 class="text-4xl md:text-5xl font-bold mb-4 text-gray-900">
+                    World-Class <span class="bg-gradient-to-r from-emerald-600 to-cyan-600 bg-clip-text text-transparent">Research Facilities</span>
+                </h2>
+                <p class="text-xl text-gray-700 max-w-3xl mx-auto leading-relaxed">
+                    Our state-of-the-art laboratories and collaborative research ecosystem drive innovation from discovery through clinical development.
+                </p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8 mb-16">
+                <div class="image-overlay bg-white rounded-2xl overflow-hidden border border-gray-200 shadow-lg card-hover">
+                    <img src="https://images.unsplash.com/photo-1582719471384-894fbb16e074?w=600&h=400&fit=crop" 
+                         alt="Advanced pharmaceutical laboratory" 
+                         class="w-full h-64 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-2xl font-bold mb-3 text-gray-900">Advanced Laboratories</h3>
+                        <p class="text-gray-600 mb-4 leading-relaxed">
+                            Four globally distributed R&D centers equipped with cutting-edge analytical instruments, robotics, and high-throughput screening technology for accelerated discovery.
+                        </p>
+                        <a href="#" class="inline-flex items-center text-emerald-600 font-semibold hover:text-emerald-700">
+                            Learn More
+                            <svg class="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="image-overlay bg-white rounded-2xl overflow-hidden border border-gray-200 shadow-lg card-hover">
+                    <img src="https://images.unsplash.com/photo-1576086213369-97a306d36557?w=600&h=400&fit=crop" 
+                         alt="Data-driven pharmaceutical research" 
+                         class="w-full h-64 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-2xl font-bold mb-3 text-gray-900">Data-Driven Insights</h3>
+                        <p class="text-gray-600 mb-4 leading-relaxed">
+                            Leveraging artificial intelligence, machine learning, and big data analytics to accelerate drug discovery timelines and optimize clinical trial design for better outcomes.
+                        </p>
+                        <a href="#" class="inline-flex items-center text-emerald-600 font-semibold hover:text-emerald-700">
+                            Learn More
+                            <svg class="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="image-overlay bg-white rounded-2xl overflow-hidden border border-gray-200 shadow-lg card-hover">
+                    <img src="https://images.unsplash.com/photo-1532187863486-abf9dbad1b69?w=600&h=400&fit=crop" 
+                         alt="Collaborative pharmaceutical research" 
+                         class="w-full h-64 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-2xl font-bold mb-3 text-gray-900">Collaborative Network</h3>
+                        <p class="text-gray-600 mb-4 leading-relaxed">
+                            Strategic partnerships with 50+ leading academic institutions, research hospitals, and biotech innovators worldwide to advance translational medicine.
+                        </p>
+                        <a href="#" class="inline-flex items-center text-emerald-600 font-semibold hover:text-emerald-700">
+                            Learn More
+                            <svg class="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Research Statistics -->
+            <div class="bg-gradient-to-r from-emerald-600 to-cyan-600 rounded-3xl p-12 text-white">
+                <div class="grid md:grid-cols-4 gap-8 text-center">
+                    <div>
+                        <div class="text-5xl font-bold mb-2">3,200+</div>
+                        <div class="text-emerald-100">Research Scientists</div>
+                    </div>
+                    <div>
+                        <div class="text-5xl font-bold mb-2">$2.8B</div>
+                        <div class="text-emerald-100">Annual R&D Investment</div>
+                    </div>
+                    <div>
+                        <div class="text-5xl font-bold mb-2">180+</div>
+                        <div class="text-emerald-100">Active Patents</div>
+                    </div>
+                    <div>
+                        <div class="text-5xl font-bold mb-2">65+</div>
+                        <div class="text-emerald-100">Research Publications (2023)</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- R&D Pipeline Section -->
+    <section id="pipeline" class="py-24 bg-gradient-to-br from-gray-50 to-blue-50 relative">
+        <div class="container mx-auto px-4 lg:px-8">
+            <div class="text-center mb-16">
+                <div class="inline-block px-4 py-2 bg-white border border-cyan-200 rounded-full text-cyan-700 font-semibold text-sm mb-4">
+                    Clinical Pipeline
+                </div>
+                <h2 class="text-4xl md:text-5xl font-bold mb-4 text-gray-900">
+                    <span class="bg-gradient-to-r from-emerald-600 to-cyan-600 bg-clip-text text-transparent">
+                        Clinical Development Pipeline
+                    </span>
+                </h2>
+                <p class="text-xl text-gray-700 max-w-3xl mx-auto leading-relaxed">
+                    Track our breakthrough therapies across multiple therapeutic areas as they progress through rigorous clinical development phases toward regulatory approval.
+                </p>
+            </div>
+            
+            <!-- Therapeutic Area Tabs -->
+            <div class="flex flex-wrap justify-center gap-4 mb-12">
+                <button class="pipeline-tab active px-6 py-3 rounded-lg font-semibold transition-all duration-300 bg-gradient-to-r from-emerald-600 to-cyan-600 text-white shadow-lg" data-area="oncology">
+                    Oncology
+                </button>
+                <button class="pipeline-tab px-6 py-3 rounded-lg font-semibold transition-all duration-300 bg-white text-gray-700 border border-gray-300 hover:border-emerald-500 hover:text-emerald-600" data-area="neurology">
+                    Neurology
+                </button>
+                <button class="pipeline-tab px-6 py-3 rounded-lg font-semibold transition-all duration-300 bg-white text-gray-700 border border-gray-300 hover:border-emerald-500 hover:text-emerald-600" data-area="immunology">
+                    Immunology
+                </button>
+                <button class="pipeline-tab px-6 py-3 rounded-lg font-semibold transition-all duration-300 bg-white text-gray-700 border border-gray-300 hover:border-emerald-500 hover:text-emerald-600" data-area="cardiology">
+                    Cardiology
+                </button>
+            </div>
+            
+            <!-- Pipeline Content -->
+            <div id="pipeline-content" class="max-w-6xl mx-auto">
+                <!-- Content will be dynamically populated by JavaScript -->
+            </div>
+        </div>
+    </section>
+    
+    <!-- Global Impact Section -->
+    <section id="impact" class="py-24 bg-white relative overflow-hidden">
+        <div class="container mx-auto px-4 lg:px-8 relative z-10">
+            <div class="text-center mb-16">
+                <div class="inline-block px-4 py-2 bg-emerald-50 border border-emerald-200 rounded-full text-emerald-700 font-semibold text-sm mb-4">
+                    Global Impact
+                </div>
+                <h2 class="text-4xl md:text-5xl font-bold mb-4 text-gray-900">
+                    Transforming Lives <span class="bg-gradient-to-r from-emerald-600 to-cyan-600 bg-clip-text text-transparent">Worldwide</span>
+                </h2>
+                <p class="text-xl text-gray-700 max-w-3xl mx-auto leading-relaxed">
+                    Our commitment to innovation, accessibility, and excellence has improved millions of lives across the globe. These numbers represent real patients, families, and communities we serve.
+                </p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8 mb-16">
+                <!-- Metric 1 -->
+                <div class="text-center p-8 bg-gradient-to-br from-emerald-50 to-cyan-50 rounded-2xl border border-emerald-200 shadow-lg card-hover">
+                    <div class="text-6xl md:text-7xl font-bold mb-3">
+                        <span class="counter bg-gradient-to-r from-emerald-600 to-cyan-600 bg-clip-text text-transparent" data-target="50">0</span>
+                        <span class="bg-gradient-to-r from-emerald-600 to-cyan-600 bg-clip-text text-transparent">+</span>
+                    </div>
+                    <p class="text-gray-900 font-semibold text-lg mb-2">Countries Served</p>
+                    <p class="text-gray-600 text-sm">Global operational presence spanning six continents</p>
+                </div>
+                
+                <!-- Metric 2 -->
+                <div class="text-center p-8 bg-gradient-to-br from-cyan-50 to-blue-50 rounded-2xl border border-cyan-200 shadow-lg card-hover">
+                    <div class="text-6xl md:text-7xl font-bold mb-3">
+                        <span class="counter bg-gradient-to-r from-emerald-600 to-cyan-600 bg-clip-text text-transparent" data-target="12">0</span>
+                        <span class="bg-gradient-to-r from-emerald-600 to-cyan-600 bg-clip-text text-transparent">M+</span>
+                    </div>
+                    <p class="text-gray-900 font-semibold text-lg mb-2">Patients Treated</p>
+                    <p class="text-gray-600 text-sm">Lives improved through our innovative therapies</p>
+                </div>
+                
+                <!-- Metric 3 -->
+                <div class="text-center p-8 bg-gradient-to-br from-emerald-50 to-teal-50 rounded-2xl border border-emerald-200 shadow-lg card-hover">
+                    <div class="text-6xl md:text-7xl font-bold mb-3">
+                        <span class="counter bg-gradient-to-r from-emerald-600 to-cyan-600 bg-clip-text text-transparent" data-target="4">0</span>
+                    </div>
+                    <p class="text-gray-900 font-semibold text-lg mb-2">Global R&D Hubs</p>
+                    <p class="text-gray-600 text-sm">State-of-the-art research facilities worldwide</p>
+                </div>
+                
+                <!-- Metric 4 -->
+                <div class="text-center p-8 bg-gradient-to-br from-blue-50 to-cyan-50 rounded-2xl border border-blue-200 shadow-lg card-hover">
+                    <div class="text-6xl md:text-7xl font-bold mb-3">
+                        <span class="counter bg-gradient-to-r from-emerald-600 to-cyan-600 bg-clip-text text-transparent" data-target="28">0</span>
+                        <span class="bg-gradient-to-r from-emerald-600 to-cyan-600 bg-clip-text text-transparent">+</span>
+                    </div>
+                    <p class="text-gray-900 font-semibold text-lg mb-2">Active Clinical Trials</p>
+                    <p class="text-gray-600 text-sm">Advancing medical science across therapeutic areas</p>
+                </div>
+            </div>
+            
+            <!-- Global Presence Map Visualization -->
+            <div class="bg-gradient-to-br from-gray-50 to-emerald-50 rounded-3xl p-12 border border-gray-200">
+                <h3 class="text-3xl font-bold text-center mb-8 text-gray-900">Our Global Footprint</h3>
+                <div class="grid md:grid-cols-3 gap-8">
+                    <div class="text-center">
+                        <img src="https://images.unsplash.com/photo-1587825140708-dfaf72ae4b04?w=400&h=300&fit=crop" 
+                             alt="North America headquarters" 
+                             class="w-full h-48 object-cover rounded-xl mb-4 shadow-lg">
+                        <h4 class="font-bold text-xl text-gray-900 mb-2">North America</h4>
+                        <p class="text-gray-600 text-sm">Headquarters in Boston, USA<br>3 Manufacturing Sites</p>
+                    </div>
+                    
+                    <div class="text-center">
+                        <img src="https://images.unsplash.com/photo-1583422409516-2895a77efded?w=400&h=300&fit=crop" 
+                             alt="European operations" 
+                             class="w-full h-48 object-cover rounded-xl mb-4 shadow-lg">
+                        <h4 class="font-bold text-xl text-gray-900 mb-2">Europe</h4>
+                        <p class="text-gray-600 text-sm">R&D Center in Basel, Switzerland<br>2 Clinical Trial Sites</p>
+                    </div>
+                    
+                    <div class="text-center">
+                        <img src="https://images.unsplash.com/photo-1496568816309-51d7c20e3b21?w=400&h=300&fit=crop" 
+                             alt="Asia-Pacific facilities" 
+                             class="w-full h-48 object-cover rounded-xl mb-4 shadow-lg">
+                        <h4 class="font-bold text-xl text-gray-900 mb-2">Asia-Pacific</h4>
+                        <p class="text-gray-600 text-sm">Innovation Hub in Singapore<br>5 Distribution Centers</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-gray-300 py-16">
+        <div class="container mx-auto px-4 lg:px-8">
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-12 mb-12">
+                <!-- Company Info -->
+                <div>
+                    <div class="flex items-center space-x-3 mb-6">
+                        <svg class="w-10 h-10" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                            <defs>
+                                <linearGradient id="footerLogoGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" style="stop-color:#10b981;stop-opacity:1" />
+                                    <stop offset="100%" style="stop-color:#06b6d4;stop-opacity:1" />
+                                </linearGradient>
+                            </defs>
+                            <path d="M30 20 L50 10 L70 20 L70 40 L50 50 L30 40 Z" fill="url(#footerLogoGrad)" opacity="0.9"/>
+                            <path d="M45 65 Q50 75 55 65 Q60 55 55 50 Q50 45 45 50 Q40 55 45 65" fill="url(#footerLogoGrad)" opacity="0.8"/>
+                            <path d="M35 75 L50 85 L65 75 L60 88 L50 93 L40 88 Z" fill="url(#footerLogoGrad)" opacity="0.7"/>
+                        </svg>
+                        <span class="text-2xl font-bold bg-gradient-to-r from-emerald-400 to-cyan-400 bg-clip-text text-transparent">
+                            Edenix Pharma
+                        </span>
+                    </div>
+                    <p class="text-gray-400 mb-6 leading-relaxed">
+                        Pioneering next-generation therapeutics and biologics for global health innovation since 2005.
+                    </p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="w-10 h-10 bg-gray-800 rounded-lg flex items-center justify-center hover:bg-emerald-600 transition-colors">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M24 4.557c-.883.392-1.832.656-2.828.775 1.017-.609 1.798-1.574 2.165-2.724-.951.564-2.005.974-3.127 1.195-.897-.957-2.178-1.555-3.594-1.555-3.179 0-5.515 2.966-4.797 6.045-4.091-.205-7.719-2.165-10.148-5.144-1.29 2.213-.669 5.108 1.523 6.574-.806-.026-1.566-.247-2.229-.616-.054 2.281 1.581 4.415 3.949 4.89-.693.188-1.452.232-2.224.084.626 1.956 2.444 3.379 4.6 3.419-2.07 1.623-4.678 2.348-7.29 2.04 2.179 1.397 4.768 2.212 7.548 2.212 9.142 0 14.307-7.721 13.995-14.646.962-.695 1.797-1.562 2.457-2.549z"/>
+                            </svg>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-gray-800 rounded-lg flex items-center justify-center hover:bg-emerald-600 transition-colors">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/>
+                            </svg>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-gray-800 rounded-lg flex items-center justify-center hover:bg-emerald-600 transition-colors">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Quick Links -->
+                <div>
+                    <h4 class="font-bold text-white text-lg mb-6">Company</h4>
+                    <ul class="space-y-3">
+                        <li><a href="#" class="text-gray-400 hover:text-emerald-400 transition-colors">About Us</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-emerald-400 transition-colors">Leadership Team</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-emerald-400 transition-colors">Careers & Culture</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-emerald-400 transition-colors">Press Releases</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-emerald-400 transition-colors">Investor Relations</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-emerald-400 transition-colors">Sustainability</a></li>
+                    </ul>
+                </div>
+                
+                <!-- Resources -->
+                <div>
+                    <h4 class="font-bold text-white text-lg mb-6">Resources</h4>
+                    <ul class="space-y-3">
+                        <li><a href="#" class="text-gray-400 hover:text-emerald-400 transition-colors">Clinical Trials</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-emerald-400 transition-colors">Scientific Publications</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-emerald-400 transition-colors">Patient Resources</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-emerald-400 transition-colors">Healthcare Professionals</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-emerald-400 transition-colors">Medical Information</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-emerald-400 transition-colors">Safety & Compliance</a></li>
+                    </ul>
+                </div>
+                
+                <!-- Newsletter -->
+                <div>
+                    <h4 class="font-bold text-white text-lg mb-6">Stay Updated</h4>
+                    <p class="text-gray-400 mb-4 leading-relaxed">
+                        Subscribe to receive the latest news on research breakthroughs, clinical trials, and company updates.
+                    </p>
+                    <form class="space-y-3">
+                        <input type="email" 
+                               placeholder="Enter your email" 
+                               class="w-full px-4 py-3 bg-gray-800 border border-gray-700 rounded-lg text-gray-300 placeholder-gray-500 focus:outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 transition-all">
+                        <button class="w-full px-4 py-3 bg-gradient-to-r from-emerald-600 to-cyan-600 text-white rounded-lg font-semibold hover:shadow-lg hover:shadow-emerald-500/30 transition-all">
+                            Subscribe
+                        </button>
+                    </form>
+                </div>
+            </div>
+            
+            <!-- Bottom Bar -->
+            <div class="pt-8 border-t border-gray-800">
+                <div class="flex flex-col md:flex-row justify-between items-center space-y-4 md:space-y-0">
+                    <p class="text-gray-500 text-sm">
+                        © 2024 Edenix Pharma. All rights reserved.
+                    </p>
+                    <div class="flex flex-wrap justify-center gap-6 text-sm">
+                        <a href="#" class="text-gray-500 hover:text-emerald-400 transition-colors">Privacy Policy</a>
+                        <a href="#" class="text-gray-500 hover:text-emerald-400 transition-colors">Terms of Service</a>
+                        <a href="#" class="text-gray-500 hover:text-emerald-400 transition-colors">Compliance & Ethics</a>
+                        <a href="#" class="text-gray-500 hover:text-emerald-400 transition-colors">Accessibility</a>
+                        <a href="#" class="text-gray-500 hover:text-emerald-400 transition-colors">Contact Us</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+    
+    <!-- JavaScript -->
+    <script>
+        // Mobile Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('open');
+        });
+        
+        // Close mobile menu when clicking on a link
+        document.querySelectorAll('#mobile-menu a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.remove('open');
+            });
+        });
+        
+        // Header scroll effect
+        const header = document.getElementById('header');
+        
+        window.addEventListener('scroll', () => {
+            if (window.pageYOffset > 50) {
+                header.style.padding = '0.5rem 0';
+                header.style.boxShadow = '0 4px 6px -1px rgba(0, 0, 0, 0.1)';
+            } else {
+                header.style.padding = '1rem 0';
+                header.style.boxShadow = '0 4px 6px -1px rgba(0, 0, 0, 0.05)';
+            }
+        });
+        
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+        
+        // Pipeline Data with Expanded Information
+        const pipelineData = {
+            oncology: [
+                { 
+                    name: 'EDX-2401', 
+                    indication: 'Advanced Solid Tumors', 
+                    description: 'Novel checkpoint inhibitor targeting PD-L1/CTLA-4 pathways',
+                    phase1: 100, 
+                    phase2: 100, 
+                    phase3: 65, 
+                    fda: 0 
+                },
+                { 
+                    name: 'EDX-8920', 
+                    indication: 'Non-Small Cell Lung Cancer', 
+                    description: 'Targeted EGFR tyrosine kinase inhibitor with CNS penetration',
+                    phase1: 100, 
+                    phase2: 100, 
+                    phase3: 100, 
+                    fda: 45 
+                },
+                { 
+                    name: 'EDX-1156', 
+                    indication: 'HER2+ Breast Cancer', 
+                    description: 'Antibody-drug conjugate with novel linker technology',
+                    phase1: 100, 
+                    phase2: 80, 
+                    phase3: 0, 
+                    fda: 0 
+                },
+                { 
+                    name: 'EDX-3377', 
+                    indication: 'Colorectal Cancer', 
+                    description: 'KRAS G12C inhibitor for previously undruggable mutations',
+                    phase1: 100, 
+                    phase2: 55, 
+                    phase3: 0, 
+                    fda: 0 
+                }
+            ],
+            neurology: [
+                { 
+                    name: 'EDX-7734', 
+                    indication: 'Alzheimer\'s Disease', 
+                    description: 'Amyloid-beta targeting monoclonal antibody with enhanced BBB penetration',
+                    phase1: 100, 
+                    phase2: 100, 
+                    phase3: 55, 
+                    fda: 0 
+                },
+                { 
+                    name: 'EDX-5512', 
+                    indication: 'Parkinson\'s Disease', 
+                    description: 'Alpha-synuclein aggregation inhibitor',
+                    phase1: 100, 
+                    phase2: 75, 
+                    phase3: 0, 
+                    fda: 0 
+                },
+                { 
+                    name: 'EDX-9021', 
+                    indication: 'Multiple Sclerosis', 
+                    description: 'Oral BTK inhibitor for progressive MS',
+                    phase1: 100, 
+                    phase2: 40, 
+                    phase3: 0, 
+                    fda: 0 
+                },
+                { 
+                    name: 'EDX-6188', 
+                    indication: 'Epilepsy (Drug-Resistant)', 
+                    description: 'Novel sodium channel modulator',
+                    phase1: 100, 
+                    phase2: 60, 
+                    phase3: 0, 
+                    fda: 0 
+                }
+            ],
+            immunology: [
+                { 
+                    name: 'EDX-4488', 
+                    indication: 'Rheumatoid Arthritis', 
+                    description: 'Selective JAK1 inhibitor with improved safety profile',
+                    phase1: 100, 
+                    phase2: 100, 
+                    phase3: 85, 
+                    fda: 0 
+                },
+                { 
+                    name: 'EDX-3309', 
+                    indication: 'Systemic Lupus Erythematosus', 
+                    description: 'Anti-BAFF bispecific antibody',
+                    phase1: 100, 
+                    phase2: 90, 
+                    phase3: 0, 
+                    fda: 0 
+                },
+                { 
+                    name: 'EDX-6677', 
+                    indication: 'Crohn\'s Disease', 
+                    description: 'IL-23 receptor antagonist',
+                    phase1: 100, 
+                    phase2: 60, 
+                    phase3: 0, 
+                    fda: 0 
+                },
+                { 
+                    name: 'EDX-2244', 
+                    indication: 'Atopic Dermatitis', 
+                    description: 'Topical JAK inhibitor for moderate-to-severe AD',
+                    phase1: 100, 
+                    phase2: 70, 
+                    phase3: 0, 
+                    fda: 0 
+                }
+            ],
+            cardiology: [
+                { 
+                    name: 'EDX-1024', 
+                    indication: 'Heart Failure with Reduced Ejection Fraction', 
+                    description: 'Novel cardiac myosin activator',
+                    phase1: 100, 
+                    phase2: 100, 
+                    phase3: 100, 
+                    fda: 75 
+                },
+                { 
+                    name: 'EDX-8833', 
+                    indication: 'Atrial Fibrillation', 
+                    description: 'Selective atrial potassium channel blocker',
+                    phase1: 100, 
+                    phase2: 100, 
+                    phase3: 40, 
+                    fda: 0 
+                },
+                { 
+                    name: 'EDX-2255', 
+                    indication: 'Resistant Hypertension', 
+                    description: 'Aldosterone synthase inhibitor',
+                    phase1: 100, 
+                    phase2: 50, 
+                    phase3: 0, 
+                    fda: 0 
+                },
+                { 
+                    name: 'EDX-9966', 
+                    indication: 'Hypercholesterolemia', 
+                    description: 'Next-generation PCSK9 inhibitor with extended duration',
+                    phase1: 100, 
+                    phase2: 85, 
+                    phase3: 0, 
+                    fda: 0 
+                }
+            ]
+        };
+        
+        // Render Pipeline Content
+        function renderPipeline(area) {
+            const content = document.getElementById('pipeline-content');
+            const drugs = pipelineData[area];
+            
+            let html = '<div class="space-y-6">';
+            
+            drugs.forEach(drug => {
+                const getPhaseColor = (phase) => {
+                    if (phase === 100) return 'from-emerald-500 to-emerald-600';
+                    if (phase >= 50) return 'from-cyan-500 to-cyan-600';
+                    return 'from-blue-500 to-blue-600';
+                };
+                
+                html += `
+                    <div class="bg-white border border-gray-200 rounded-2xl p-8 shadow-lg hover:shadow-xl transition-all duration-300">
+                        <div class="flex flex-col lg:flex-row lg:items-start lg:justify-between mb-6">
+                            <div class="mb-4 lg:mb-0">
+                                <div class="flex items-center mb-2">
+                                    <h3 class="text-2xl font-bold text-gray-900">${drug.name}</h3>
+                                    <span class="ml-3 px-3 py-1 bg-emerald-100 text-emerald-700 rounded-full text-xs font-semibold">Active</span>
+                                </div>
+                                <p class="text-lg text-emerald-600 font-semibold mb-2">${drug.indication}</p>
+                                <p class="text-gray-600 max-w-2xl">${drug.description}</p>
+                            </div>
+                        </div>
+                        
+                        <div class="grid grid-cols-2 lg:grid-cols-4 gap-6">
+                            <div>
+                                <div class="flex justify-between items-center mb-3">
+                                    <span class="text-sm font-semibold text-gray-700">Phase I</span>
+                                    <span class="text-sm font-bold text-emerald-600">${drug.phase1}%</span>
+                                </div>
+                                <div class="h-3 bg-gray-200 rounded-full overflow-hidden">
+                                    <div class="progress-bar h-full bg-gradient-to-r ${getPhaseColor(drug.phase1)} rounded-full" style="width: 0%;" data-width="${drug.phase1}"></div>
+                                </div>
+                                <p class="text-xs text-gray-500 mt-2">Safety & Dosing</p>
+                            </div>
+                            
+                            <div>
+                                <div class="flex justify-between items-center mb-3">
+                                    <span class="text-sm font-semibold text-gray-700">Phase II</span>
+                                    <span class="text-sm font-bold text-cyan-600">${drug.phase2}%</span>
+                                </div>
+                                <div class="h-3 bg-gray-200 rounded-full overflow-hidden">
+                                    <div class="progress-bar h-full bg-gradient-to-r ${getPhaseColor(drug.phase2)} rounded-full" style="width: 0%;" data-width="${drug.phase2}"></div>
+                                </div>
+                                <p class="text-xs text-gray-500 mt-2">Efficacy Testing</p>
+                            </div>
+                            
+                            <div>
+                                <div class="flex justify-between items-center mb-3">
+                                    <span class="text-sm font-semibold text-gray-700">Phase III</span>
+                                    <span class="text-sm font-bold text-emerald-600">${drug.phase3}%</span>
+                                </div>
+                                <div class="h-3 bg-gray-200 rounded-full overflow-hidden">
+                                    <div class="progress-bar h-full bg-gradient-to-r ${getPhaseColor(drug.phase3)} rounded-full" style="width: 0%;" data-width="${drug.phase3}"></div>
+                                </div>
+                                <p class="text-xs text-gray-500 mt-2">Large-Scale Trials</p>
+                            </div>
+                            
+                            <div>
+                                <div class="flex justify-between items-center mb-3">
+                                    <span class="text-sm font-semibold text-gray-700">FDA Review</span>
+                                    <span class="text-sm font-bold text-cyan-600">${drug.fda}%</span>
+                                </div>
+                                <div class="h-3 bg-gray-200 rounded-full overflow-hidden">
+                                    <div class="progress-bar h-full bg-gradient-to-r ${getPhaseColor(drug.fda)} rounded-full" style="width: 0%;" data-width="${drug.fda}"></div>
+                                </div>
+                                <p class="text-xs text-gray-500 mt-2">Regulatory Approval</p>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            });
+            
+            html += '</div>';
+            content.innerHTML = html;
+            
+            // Trigger progress bar animation
+            setTimeout(() => {
+                document.querySelectorAll('.progress-bar').forEach(bar => {
+                    const width = bar.getAttribute('data-width');
+                    bar.style.width = width + '%';
+                });
+            }, 100);
+        }
+        
+        // Pipeline Tab Switching
+        const pipelineTabs = document.querySelectorAll('.pipeline-tab');
+        
+        pipelineTabs.forEach(tab => {
+            tab.addEventListener('click', () => {
+                // Remove active class from all tabs
+                pipelineTabs.forEach(t => {
+                    t.classList.remove('active', 'bg-gradient-to-r', 'from-emerald-600', 'to-cyan-600', 'text-white', 'shadow-lg');
+                    t.classList.add('bg-white', 'text-gray-700', 'border', 'border-gray-300');
+                });
+                
+                // Add active class to clicked tab
+                tab.classList.add('active', 'bg-gradient-to-r', 'from-emerald-600', 'to-cyan-600', 'text-white', 'shadow-lg');
+                tab.classList.remove('bg-white', 'text-gray-700', 'border', 'border-gray-300');
+                
+                // Render pipeline for selected area
+                const area = tab.getAttribute('data-area');
+                renderPipeline(area);
+            });
+        });
+        
+        // Initialize with Oncology
+        renderPipeline('oncology');
+        
+        // Counter Animation
+        function animateCounter(element, target, duration = 2000) {
+            let start = 0;
+            const increment = target / (duration / 16);
+            
+            const timer = setInterval(() => {
+                start += increment;
+                if (start >= target) {
+                    element.textContent = target;
+                    clearInterval(timer);
+                } else {
+                    element.textContent = Math.floor(start);
+                }
+            }, 16);
+        }
+        
+        // Intersection Observer for Counter Animation
+        const counters = document.querySelectorAll('.counter');
+        let countersAnimated = false;
+        
+        const counterObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting && !countersAnimated) {
+                    countersAnimated = true;
+                    counters.forEach(counter => {
+                        const target = parseInt(counter.getAttribute('data-target'));
+                        animateCounter(counter, target);
+                    });
+                }
+            });
+        }, { threshold: 0.3 });
+        
+        if (counters.length > 0) {
+            const impactSection = document.getElementById('impact');
+            if (impactSection) {
+                counterObserver.observe(impactSection);
+            }
+        }
+    </script>
+</body>
+</html>
